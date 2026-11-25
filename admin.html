@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#673ab7" />
+    <title>Inquiries Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header class="admin-header">
+        <div>
+          <p class="eyebrow">PRIVATE DASHBOARD</p>
+          <div class="brand-lockup admin-brand">
+            <img class="brand-logo" src="wealth-builders-logo-cropped.png" alt="Wealth Builders — Let’s Build Your Wealth" />
+            <h1>Property inquiries</h1>
+          </div>
+          <p class="admin-subtitle">Only your signed-in admin account can view submitted inquiries.</p>
+        </div>
+        <a class="back-link" href="./index.html">Public form</a>
+      </header>
+
+      <section id="login-panel" class="admin-card">
+        <h2>Admin sign in</h2>
+        <form id="login-form">
+          <label for="admin-email">Email</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" required />
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required />
+          <button id="login-button" type="submit">Sign in</button>
+          <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="dashboard" class="admin-card" hidden>
+        <div class="dashboard-toolbar">
+          <h2>Recent inquiries</h2>
+          <div class="toolbar-actions">
+            <button id="refresh-button" class="secondary-button" type="button">Refresh</button>
+            <button id="signout-button" class="secondary-button" type="button">Sign out</button>
+          </div>
+        </div>
+        <p id="dashboard-message" class="form-message" role="status" aria-live="polite"></p>
+        <div id="inquiries-list" class="inquiries-list" aria-live="polite"></div>
+      </section>
+      <p class="privacy-note admin-footnote">Keep this dashboard link private and sign out on shared devices.</p>
+    </main>
+    <script type="module" src="admin.js"></script>
+  </body>
+</html>

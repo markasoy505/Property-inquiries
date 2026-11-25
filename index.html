@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#673ab7" />
+    <title>Property Inquiry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="form-shell">
+      <form id="inquiry-form" novalidate>
+        <header class="header-card">
+          <div class="header-accent"></div>
+          <div class="header-content">
+            <div class="brand-lockup">
+              <img class="brand-logo" src="wealth-builders-logo-cropped.png" alt="Wealth Builders — Let’s Build Your Wealth" />
+              <h1>Property Inquiry</h1>
+            </div>
+            <p>Interested in a unit? Leave your details and we’ll get in touch with you.</p>
+            <hr />
+            <div class="required-note"><span class="required">*</span> Required</div>
+          </div>
+        </header>
+
+        <section class="question-card">
+          <label class="question-label" for="name">Name <span class="required">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Your full name" required />
+          <p class="error" aria-live="polite"></p>
+        </section>
+
+        <section class="question-card">
+          <label class="question-label" for="phone">Contact number <span class="required">*</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Your phone number" required />
+          <p class="error" aria-live="polite"></p>
+        </section>
+
+        <section class="question-card">
+          <label class="question-label" for="email">Email <span class="required">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Your email address" required />
+          <p class="error" aria-live="polite"></p>
+        </section>
+
+        <section class="question-card">
+          <label class="question-label" for="unit">Preferred unit <span class="required">*</span></label>
+          <input id="unit" name="preferred_unit" type="text" maxlength="120" placeholder="Which unit or unit type are you interested in?" required />
+          <p class="error" aria-live="polite"></p>
+        </section>
+
+        <section class="question-card">
+          <label class="question-label" for="visit-date">Schedule date to visit <span class="required">*</span></label>
+          <input id="visit-date" name="visit_date" type="date" required />
+          <p class="error" aria-live="polite"></p>
+        </section>
+
+        <section class="question-card">
+          <label class="question-label" for="visit-time">Schedule time to visit <span class="required">*</span></label>
+          <input id="visit-time" name="visit_time" type="time" required />
+          <p class="error" aria-live="polite"></p>
+        </section>
+
+        <section class="question-card consent-card">
+          <label class="consent-label">
+            <input id="consent" name="consent" type="checkbox" required />
+            <span>I agree to be contacted about this property inquiry. My information will be used to respond to my request. <span class="required">*</span></span>
+          </label>
+          <p class="error" aria-live="polite"></p>
+        </section>
+
+        <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+        <div class="form-actions">
+          <button id="submit-button" type="submit">Send inquiry</button>
+          <button type="reset" class="clear-button">Clear form</button>
+        </div>
+        <p class="privacy-note">Please don’t include passwords or sensitive financial information.</p>
+      </form>
+
+      <section id="success" class="success-card" hidden>
+        <div class="header-accent"></div>
+        <div class="success-content">
+          <h1>Thank you!</h1>
+          <p>Your inquiry has been received. We’ll contact you using the details you provided.</p>
+          <button id="another-inquiry" type="button">Send another inquiry</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
