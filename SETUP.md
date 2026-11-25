@@ -37,8 +37,12 @@ To enable the admin dashboard's **Delete inquiry** button on a database that is 
 
 The inquiry now asks for a preferred visit date and time instead of preferred location and availability. On an existing project, run the contents of `supabase-add-visit-schedule.sql` once in that project's SQL Editor before using the updated form. This keeps old inquiry records and their previous location/availability values; new submissions will use the visit schedule fields.
 
-## 4. Publish for free
+## 4. Publish with GitHub Pages
 
-You need to upload these site files to a static website host (for example, Netlify's free plan). Publish the contents of this folder, then share the public site URL. The admin page is at the same domain followed by `/admin.html`; protect the login credentials and sign out on shared devices.
+1. In the GitHub repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+2. Push this folder's files, including `.github/workflows/pages.yml`, to the `main` branch. The workflow publishes the site automatically; you can also run it from **Actions → Deploy static site to GitHub Pages → Run workflow**.
+3. Wait for the workflow to finish successfully, then open the URL shown in its deployment summary. For this repository, the expected URL is `https://markasoy505.github.io/Google-form/`.
+
+The admin page is at the published URL followed by `/admin.html`; protect the login credentials and sign out on shared devices. If GitHub Pages is unavailable for this repository or account, publish the contents of this folder to another static host, such as Netlify, and use that host's assigned URL.
 
 Free-plan terms and limits can change. If you collect real customer contact information, tell people how you will use it, only collect what you need, and keep the admin password private.
