@@ -6,6 +6,7 @@ const success = document.querySelector("#success");
 const formMessage = document.querySelector("#form-message");
 const submitButton = document.querySelector("#submit-button");
 const anotherInquiry = document.querySelector("#another-inquiry");
+const formToken = new URLSearchParams(window.location.search).get("ref");
 const phoneWidget = window.intlTelInput(form.elements.phone, {
   initialCountry: "ph",
   countryOrder: ["ph"],
@@ -153,7 +154,20 @@ form.addEventListener("submit", async (event) => {
 
   let error;
   try {
-    ({ error } = await supabase.from("property_inquiries").insert(inquiry));
+    if (formToken) {
+      ({ error } = await supabase.rpc("submit_property_inquiry", {
+        p_form_token: formToken,
+        p_name: inquiry.name,
+        p_phone: inquiry.phone,
+        p_email: inquiry.email,
+        p_preferred_unit: inquiry.preferred_unit,
+        p_visit_date: inquiry.visit_date,
+        p_visit_time: inquiry.visit_time,
+        p_consent: inquiry.consent,
+      }));
+    } else {
+      ({ error } = await supabase.from("property_inquiries").insert(inquiry));
+    }
   } catch (requestError) {
     console.error("Could not save inquiry:", requestError);
     formMessage.textContent = "We couldn’t send your inquiry right now. Please try again later.";

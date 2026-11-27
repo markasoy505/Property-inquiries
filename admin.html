@@ -41,6 +41,15 @@
             <button id="signout-button" class="secondary-button" type="button">Sign out</button>
           </div>
         </div>
+        <section class="admin-form-link" aria-labelledby="admin-form-link-title">
+          <h3 id="admin-form-link-title">Your personal inquiry link</h3>
+          <p>Share this link so new inquiries go only to your account. Inquiries sent through the general form link remain visible to all admins.</p>
+          <div class="admin-link-controls">
+            <input id="admin-form-link" type="url" aria-label="Your personal inquiry form link" readonly />
+            <button id="copy-admin-form-link" class="secondary-button" type="button" disabled>Copy link</button>
+          </div>
+          <p id="admin-link-message" class="form-message" role="status" aria-live="polite"></p>
+        </section>
         <p id="dashboard-message" class="form-message" role="status" aria-live="polite"></p>
         <div id="inquiries-list" class="inquiries-list" aria-live="polite"></div>
       </section>

@@ -343,6 +343,37 @@ button:disabled { opacity: 0.65; cursor: wait; }
   gap: 12px;
 }
 .dashboard-toolbar h2 { margin: 0; }
+.admin-form-link {
+  margin: 20px 0;
+  padding: 16px;
+  border-radius: 8px;
+  background: #f6f4f9;
+}
+.admin-form-link h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.admin-form-link > p:not(.form-message) {
+  margin: 0 0 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.admin-link-controls {
+  display: flex;
+  gap: 8px;
+}
+#admin-form-link {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--text);
+  font: 14px Arial, sans-serif;
+}
+.admin-link-controls .secondary-button { flex: 0 0 auto; }
 .inquiries-list {
   display: grid;
   gap: 14px;
@@ -476,6 +507,9 @@ button:disabled { opacity: 0.65; cursor: wait; }
   .dashboard-toolbar { align-items: stretch; flex-direction: column; }
   .toolbar-actions { width: 100%; }
   .secondary-button { min-height: 44px; flex: 1; }
+  .admin-link-controls { flex-direction: column; }
+  .admin-link-controls .secondary-button { min-height: 44px; }
+  #admin-form-link { min-height: 44px; font-size: 16px; }
   .inquiry-card { padding: 14px; }
   .inquiry-folder > summary { padding-inline: 12px; }
   .delete-inquiry-button { width: 100%; min-height: 44px; }

@@ -10,6 +10,9 @@ const loginForm = document.querySelector("#login-form");
 const loginMessage = document.querySelector("#login-message");
 const dashboardMessage = document.querySelector("#dashboard-message");
 const inquiriesList = document.querySelector("#inquiries-list");
+const adminFormLink = document.querySelector("#admin-form-link");
+const adminLinkMessage = document.querySelector("#admin-link-message");
+const copyAdminFormLinkButton = document.querySelector("#copy-admin-form-link");
 
 function showMessage(element, message) {
   element.textContent = message;
@@ -18,7 +21,14 @@ function showMessage(element, message) {
 function showAdmin(isSignedIn) {
   loginPanel.hidden = isSignedIn;
   dashboard.hidden = !isSignedIn;
-  if (isSignedIn) loadInquiries();
+  if (isSignedIn) {
+    loadInquiries();
+    loadAdminFormLink();
+  } else {
+    adminFormLink.value = "";
+    copyAdminFormLinkButton.disabled = true;
+    showMessage(adminLinkMessage, "");
+  }
 }
 
 function addDetail(list, label, value) {
@@ -32,6 +42,64 @@ function addDetail(list, label, value) {
   description.textContent = value || "—";
   item.append(term, description);
   list.append(item);
+}
+
+async function loadAdminFormLink() {
+  adminFormLink.value = "";
+  copyAdminFormLinkButton.disabled = true;
+  showMessage(adminLinkMessage, "Preparing your personal form link...");
+
+  try {
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    if (userError) throw userError;
+    if (!user) {
+      showMessage(adminLinkMessage, "Could not identify the signed-in admin account. Please sign in again.");
+      return;
+    }
+
+    const { data: existingLink, error: lookupError } = await supabase
+      .from("admin_form_links")
+      .select("token")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (lookupError) throw lookupError;
+
+    let token = existingLink?.token;
+    if (!token) {
+      const { data: newLink, error: insertError } = await supabase
+        .from("admin_form_links")
+        .insert({ user_id: user.id })
+        .select("token")
+        .single();
+
+      if (insertError && insertError.code === "23505") {
+        const { data: concurrentLink, error: concurrentLookupError } = await supabase
+          .from("admin_form_links")
+          .select("token")
+          .eq("user_id", user.id)
+          .maybeSingle();
+        if (concurrentLookupError) throw concurrentLookupError;
+        token = concurrentLink?.token;
+      } else if (insertError) {
+        throw insertError;
+      } else {
+        token = newLink.token;
+      }
+    }
+
+    if (!token) throw new Error("The personal form link could not be created.");
+
+    const link = new URL("./index.html", window.location.href);
+    link.searchParams.set("ref", token);
+    adminFormLink.value = link.href;
+    copyAdminFormLinkButton.disabled = false;
+    showMessage(adminLinkMessage, "Only inquiries submitted through this link are assigned to your account.");
+  } catch (error) {
+    console.error("Could not load personal form link:", error);
+    const code = error.code ? ` (${error.code})` : "";
+    const message = error instanceof Error ? error.message : "Unexpected network error.";
+    showMessage(adminLinkMessage, `Could not load your personal form link${code}: ${message}`);
+  }
 }
 
 async function loadInquiries() {
@@ -195,6 +263,20 @@ loginForm.addEventListener("submit", async (event) => {
 });
 
 document.querySelector("#refresh-button").addEventListener("click", loadInquiries);
+
+copyAdminFormLinkButton.addEventListener("click", async () => {
+  if (!adminFormLink.value) return;
+
+  try {
+    await navigator.clipboard.writeText(adminFormLink.value);
+    showMessage(adminLinkMessage, "Your personal form link has been copied.");
+  } catch (error) {
+    console.error("Could not copy personal form link:", error);
+    adminFormLink.focus();
+    adminFormLink.select();
+    showMessage(adminLinkMessage, "Could not copy automatically. Select the link above and copy it manually.");
+  }
+});
 
 document.querySelector("#signout-button").addEventListener("click", async () => {
   const { error } = await supabase.auth.signOut();
