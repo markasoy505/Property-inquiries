@@ -15,7 +15,7 @@ body {
   min-height: 100vh;
   background: var(--page);
   color: var(--text);
-  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  font-family: Arial, sans-serif;
   font-size: 14px;
 }
 
@@ -86,6 +86,15 @@ h1 {
   padding: 26px 30px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
+.question-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--purple), #9273c4 72%, #c3a86f);
+}
 .question-card:focus-within {
   border-color: #b6a4d5;
   box-shadow: 0 6px 20px rgba(91, 59, 145, 0.09);
@@ -114,7 +123,7 @@ input[type="time"] {
   outline: none;
   background: #fcfbfe;
   color: var(--text);
-  font: 15px "Google Sans", Roboto, Arial, sans-serif;
+  font: 15px Arial, sans-serif;
   padding: 12px 14px;
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
@@ -125,6 +134,8 @@ input[type="tel"] {
   max-width: 100%;
   min-height: 48px;
 }
+
+.iti { width: 100%; }
 
 input:focus {
   border-color: var(--purple);
@@ -198,7 +209,7 @@ input[type="time"] {
 button {
   border: 0;
   border-radius: 8px;
-  font: 600 14px "Google Sans", Roboto, Arial, sans-serif;
+  font: 600 14px Arial, sans-serif;
   cursor: pointer;
   transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
 }

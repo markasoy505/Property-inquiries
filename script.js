@@ -6,6 +6,14 @@ const success = document.querySelector("#success");
 const formMessage = document.querySelector("#form-message");
 const submitButton = document.querySelector("#submit-button");
 const anotherInquiry = document.querySelector("#another-inquiry");
+const phoneWidget = window.intlTelInput(form.elements.phone, {
+  initialCountry: "ph",
+  countryOrder: ["ph"],
+  countrySearch: false,
+  separateDialCode: true,
+  loadUtils: () => import("https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.12/dist/js/utils.js"),
+});
+let phoneUtilsReady = false;
 
 const isConfigured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT")
   && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
@@ -31,11 +39,55 @@ function clearInvalid(card) {
   if (error) error.textContent = "";
 }
 
+function formatName(value) {
+  const parts = value.split(",").map((part) => part.trim());
+  if (parts.length < 2 || parts.length > 3 || !parts[0] || !parts[1]) return null;
+  return parts.filter(Boolean).join(", ");
+}
+
+function isFieldValid(input) {
+  if (input.name === "name") return Boolean(formatName(input.value));
+  if (input.name === "phone") return phoneUtilsReady && phoneWidget.isValidNumber();
+  if (input.type === "checkbox") return input.checked;
+  if (!input.value.trim() || !input.validity.valid) return false;
+  if (input.name === "visit_date" && input.value < input.min) return false;
+  return true;
+}
+
+function updateRequiredIndicator(input) {
+  const marker = input.closest(".question-card").querySelector(".required");
+  if (marker) marker.hidden = isFieldValid(input);
+}
+
+function updateRequiredIndicators() {
+  for (const input of form.querySelectorAll(".question-card [required]")) {
+    updateRequiredIndicator(input);
+  }
+}
+
+for (const input of form.querySelectorAll(".question-card [required]")) {
+  input.addEventListener("input", () => updateRequiredIndicator(input));
+  input.addEventListener("change", () => updateRequiredIndicator(input));
+}
+
+phoneWidget.promise.then(() => {
+  phoneUtilsReady = true;
+  updateRequiredIndicator(form.elements.phone);
+}).catch((error) => {
+  console.error("Could not load phone number validation:", error);
+});
+
 function validateForm() {
   let valid = true;
   form.querySelectorAll(".question-card").forEach(clearInvalid);
 
-  for (const field of ["name", "phone", "email", "preferred_unit", "visit_date", "visit_time"]) {
+  const nameInput = form.elements.name;
+  if (!formatName(nameInput.value)) {
+    setInvalid(nameInput, "Enter last name, first name, and an optional middle initial, separated by commas.");
+    valid = false;
+  }
+
+  for (const field of ["phone", "email", "preferred_unit", "visit_date", "visit_time"]) {
     const input = form.elements[field];
     if (!input.value.trim()) {
       setInvalid(input, "This is required.");
@@ -67,6 +119,21 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
+  let phoneNumber;
+  try {
+    await phoneWidget.promise;
+    if (!phoneWidget.isValidNumber()) {
+      setInvalid(form.elements.phone, "Enter a valid phone number for the selected country.");
+      form.elements.phone.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    phoneNumber = phoneWidget.getNumber();
+  } catch (error) {
+    console.error("Could not validate phone number:", error);
+    formMessage.textContent = "Phone number validation is unavailable right now. Please try again later.";
+    return;
+  }
+
   if (!supabase) {
     formMessage.textContent = "The form is not connected yet. Please finish the Supabase setup before sharing it.";
     return;
@@ -75,8 +142,8 @@ form.addEventListener("submit", async (event) => {
   submitButton.disabled = true;
   submitButton.textContent = "Sending...";
   const inquiry = {
-    name: form.elements.name.value.trim(),
-    phone: form.elements.phone.value.trim(),
+    name: formatName(form.elements.name.value),
+    phone: phoneNumber,
     email: form.elements.email.value.trim(),
     preferred_unit: form.elements.preferred_unit.value.trim(),
     visit_date: form.elements.visit_date.value,
@@ -113,6 +180,7 @@ form.addEventListener("reset", () => {
   window.setTimeout(() => {
     form.querySelectorAll(".question-card").forEach(clearInvalid);
     formMessage.textContent = "";
+    updateRequiredIndicators();
   });
 });
 

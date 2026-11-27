@@ -5,10 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#673ab7" />
     <title>Property Inquiry</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.12/dist/css/intlTelInput.css" />
   </head>
   <body>
     <main class="form-shell">
@@ -27,20 +25,20 @@
         </header>
 
         <section class="question-card">
-          <label class="question-label" for="name">Name <span class="required">*</span></label>
-          <input id="name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Your full name" required />
+          <label class="question-label" for="email">Email <span class="required">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Your email address" required />
+          <p class="error" aria-live="polite"></p>
+        </section>
+
+        <section class="question-card">
+          <label class="question-label" for="name">Name (Last name, First name, Middle initial optional) <span class="required">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Last name, First name, Middle initial (optional)" required />
           <p class="error" aria-live="polite"></p>
         </section>
 
         <section class="question-card">
           <label class="question-label" for="phone">Contact number <span class="required">*</span></label>
           <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Your phone number" required />
-          <p class="error" aria-live="polite"></p>
-        </section>
-
-        <section class="question-card">
-          <label class="question-label" for="email">Email <span class="required">*</span></label>
-          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Your email address" required />
           <p class="error" aria-live="polite"></p>
         </section>
 
@@ -87,6 +85,7 @@
         </div>
       </section>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.12/dist/js/intlTelInput.min.js"></script>
     <script type="module" src="script.js"></script>
   </body>
 </html>
